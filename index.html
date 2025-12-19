@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Liberte | Discover Your Next Destination</title>
+  <meta name="description" content="Discover Liberte — a modern destination offering freedom, innovation, culture, and unforgettable experiences." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* LOADING SCREEN */
+    #loader{position:fixed;inset:0;background:#0a2540;color:white;display:flex;align-items:center;justify-content:center;z-index:2000;font-size:1.5rem;}
+    body.loaded #loader{display:none;}
+    :root {
+      --primary: #0a2540;
+      --secondary: #1fa2ff;
+      --accent: #00d4ff;
+      --light: #f5f7fa;
+      --dark: #0b132b;
+    }* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: #333;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 37, 64, 0.95);
+  color: white;
+  z-index: 1000;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(10,37,64,0.7), rgba(10,37,64,0.7)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  color: white;
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+section h3 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+section p.subtitle {
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+  margin-bottom: 3rem;
+  color: #555;
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.card h4 {
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 16px;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* CTA */
+.cta {
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: white;
+  text-align: center;
+  padding: 4rem 2rem;
+  border-radius: 24px;
+  margin: 4rem auto;
+}
+
+.cta h3 {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+/* FOOTER */
+footer {
+  background: var(--primary);
+  color: #ccc;
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer span {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+}
+  /* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+  </style>
+</head>
+<body>
+<div id="loader">Loading Visit Liberte…</div>
+<script>
+  window.addEventListener('load',()=>document.body.classList.add('loaded'));
+</script>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('active');
+    });
+  });
+</script><header>
+  <nav role="navigation" aria-label="Main Navigation">
+      <h1>LIBERTY</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="travel.html">Travel</a></li>
+        <li><a href="plan.html">Plan Trip</a></li>
+      </ul>
+    </nav>
+</header><section class="hero">
+  <div style="margin-bottom:2rem;display:flex;gap:1.5rem;justify-content:center;align-items:center;flex-wrap:wrap;">
+    <img src="liberte-flag.png" alt="Flag of Liberte" style="height:80px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.25);" />
+    <img src="liberte-seal.png" alt="Seal of Liberte" style="height:80px;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,0.25);" />
+  </div>
+  <div>
+    <h2>Wanna Travel to Liberte?</h2>
+    <p>A destination built on freedom, innovation, and unforgettable moments. Discover a place where modern living meets natural beauty.</p>
+    <a href="#plan" class="btn">Start Your Journey</a>
+  </div>
+</section><section id="motto" class="reveal" style="text-align:center;padding-top:7rem;">
+  <h3>National Motto</h3>
+  <p class="subtitle" style="font-style:italic;font-size:1.3rem;">“The secret of freedom is courage.”</p>
+</section><section id="about">
+  <h3>Why Liberte?</h3>
+  <p class="subtitle">Liberte is a travel destination located in the state of <strong>California, United States of America</strong>. It is designed to be welcoming, easy to visit, and enjoyable for people of all ages.</p>  <div class="features">
+    <div class="card">
+      <h4>Modern Cities</h4>
+      <p>Clean infrastructure, smart technology, and vibrant urban life designed around people.</p>
+    </div>
+    <div class="card">
+      <h4>Natural Beauty</h4>
+      <p>Mountains, coastlines, and green spaces seamlessly blended with modern living.</p>
+    </div>
+    <div class="card">
+      <h4>Culture & Innovation</h4>
+      <p>A rich cultural scene combined with cutting-edge innovation and creativity.</p>
+    </div>
+  </div>
+</section><section id="discover">
+  <h3>Discover Liberte</h3>
+  <p class="subtitle">Every corner of Liberte offers something new to explore.</p>  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" />
+    <img src="https://images.unsplash.com/photo-1500534314209-a26db0f5cafe?auto=format&fit=crop&w=800&q=80" />
+    <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=80" />
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" />
+  </div>
+</section><section id="experiences" class="reveal">
+  <h3>Experiences in Liberte</h3>
+  <p class="subtitle">From vibrant cities to peaceful escapes, Liberte offers experiences for every traveler.</p>  <div class="features">
+    <div class="card">
+      <h4>Capital City: Nova Freeport</h4>
+      <p>A futuristic capital known for its skyline, public transport, and cultural districts.</p>
+    </div>
+    <div class="card">
+      <h4>Coastal Regions</h4>
+      <p>Crystal-clear waters, modern ports, and sustainable seaside communities.</p>
+    </div>
+    <div class="card">
+      <h4>Highland Reserves</h4>
+      <p>Protected natural areas offering hiking, wildlife observation, and eco-tourism.</p>
+    </div>
+  </div>
+</section><section id="info" class="reveal">
+  <h3>Life in Liberte</h3>
+  <p class="subtitle">Everything you need to know before planning your visit.</p>  <div class="features">
+    <div class="card">
+      <h4>Climate & Weather</h4>
+      <p>Liberte enjoys mild winters, warm summers, and low extreme weather events year-round.</p>
+    </div>
+    <div class="card">
+      <h4>Currency</h4>
+      <p>The official currency is the <strong>Liberte Credit (LBC)</strong>, widely accepted both digitally and physically.</p>
+    </div>
+    <div class="card">
+      <h4>Transportation</h4>
+      <p>High-speed rail, electric public transit, and walkable cities make travel easy.</p>
+    </div>
+  </div>
+</section><section id="testimonials" class="reveal">
+  <h3>What Visitors Say</h3>
+  <p class="subtitle">Hear from travelers who have explored Liberte.</p>  <div class="features">
+    <div class="card">
+      <p>“Liberte felt like the future of travel — clean, safe, and welcoming.”</p>
+      <strong>— Alex R.</strong>
+    </div>
+    <div class="card">
+      <p>“The cities are stunning, and the nature is unreal. I’ve never been anywhere like it.”</p>
+      <strong>— Maya L.</strong>
+    </div>
+    <div class="card">
+      <p>“Everything works smoothly. Transportation, hotels, and people were amazing.”</p>
+      <strong>— Jordan K.</strong>
+    </div>
+  </div>
+</section><section id="booking" class="reveal">
+  <h3>Book Your Visit</h3>
+  <p class="subtitle">Plan your journey to Liberte using our official travel form.</p>  <form style="max-width:600px;margin:auto;background:white;padding:2rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+    <label>Full Name</label><br />
+    <input type="text" placeholder="Your name" style="width:100%;padding:0.7rem;margin-bottom:1rem;" /><label>Email</label><br />
+<input type="email" placeholder="you@email.com" style="width:100%;padding:0.7rem;margin-bottom:1rem;" />
+
+<label>Travel Dates</label><br />
+<input type="date" style="width:100%;padding:0.7rem;margin-bottom:1rem;" />
+
+<label>Preferred Destination</label><br />
+<select style="width:100%;padding:0.7rem;margin-bottom:1.5rem;">
+  <option>Nova Freeport</option>
+  <option>Coastal Region</option>
+  <option>Highland Reserve</option>
+</select>
+
+<button class="btn" type="submit">Submit Request</button>
+
+  </form>
+</section><section class="cta" id="plan">
+  <h3>Plan Your Trip to Liberte</h3>
+  <p>Join thousands of travelers discovering a destination designed for freedom and possibility.</p>
+  <br />
+  <a href="#" class="btn">Book a Virtual Tour</a>
+</section><section id="access" class="reveal">
+  <h3>Visitor Access & Residency</h3>
+  <p class="subtitle">Liberte offers special access programs for creators, professionals, and public figures.</p>  <div class="features">
+    <div class="card">
+      <h4>Visitor Passport</h4>
+      <p>To apply for a Liberte Visitor Passport, applicants must have <strong>10,000 or more followers</strong> on any major social media platform.</p>
+      <p>This passport allows short-term visits for travel, events, and cultural exchange.</p>
+    </div>
+    <div class="card">
+      <h4>Liberte Citizenship</h4>
+      <p>To qualify for Liberte citizenship, applicants must have <strong>100,000 or more followers</strong> on any platform and earn at least <strong>$10,000 per year</strong>.</p>
+      <p>Citizenship applications are reviewed annually.</p>
+    </div>
+    <div class="card">
+      <h4>Review Process</h4>
+      <p>All applications are reviewed to ensure applicants meet community and contribution standards.</p>
+    </div>
+  </div>
+</section><section id="faq" class="reveal">
+  <h3>Traveler Information</h3>
+  <p class="subtitle">Frequently asked questions about visiting Liberte.</p>  <div class="features">
+    <div class="card">
+      <h4>Is Liberte safe for tourists?</h4>
+      <p>Yes. Liberte is known for its low crime rates and visitor-focused services.</p>
+    </div>
+    <div class="card">
+      <h4>What language is spoken?</h4>
+      <p>English is widely spoken, with multilingual support across public services.</p>
+    </div>
+    <div class="card">
+      <h4>Is Liberte family-friendly?</h4>
+      <p>Absolutely. Liberte offers attractions and services for all age groups.</p>
+    </div>
+  </div>
+</section><section id="stats" class="reveal">
+  <h3>Liberte by the Numbers</h3>
+  <p class="subtitle">Key indicators travelers care about.</p>
+  <div class="features">
+    <div class="card"><h4>98%</h4><p>Visitor Satisfaction Rate</p></div>
+    <div class="card"><h4>120+</h4><p>Connected Transit Lines</p></div>
+    <div class="card"><h4>#1</h4><p>Clean City Index (Regional)</p></div>
+  </div>
+</section><section id="map" class="reveal">
+  <h3>Explore Liberte</h3>
+  <p class="subtitle">An overview of Liberte’s regions and travel hubs.</p>  <div style="background:white;border-radius:20px;padding:2rem;box-shadow:0 10px 30px rgba(0,0,0,0.1);text-align:center;">
+    <p><strong>Capital:</strong> Nova Freeport</p>
+    <p><strong>Regions:</strong> Coastal Zone · Central Metro · Highland Reserves</p>
+    <p><strong>International Gateways:</strong> Liberte International Airport, Atlantic Port</p>
+    <p style="margin-top:1rem;color:#555;">(Interactive map available on official tourism kiosks)</p>
+  </div>
+</section><footer role="contentinfo" aria-label="Footer">
+  © 2025 <span>Visit Liberte</span> · California, United States of America · Travel & Tourism Board
+</footer><!-- ASSIGNMENT EXPLANATION (NOT VISIBLE ON SITE) --><!--
+This website represents a fictional travel destination called Liberte.
+It was designed to simulate a professional tourism portal using real-world
+web design standards, accessibility practices, and modern UI principles.
+The project demonstrates planning, structure, visual hierarchy, and user
+experience design commonly found in official travel websites.
+--><!-- FAKE DOMAIN --><!-- Official Domain: www.visitliberty.gov --></body>
+</html>
